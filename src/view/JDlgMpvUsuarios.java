@@ -20,9 +20,9 @@ public class JDlgMpvUsuarios extends javax.swing.JDialog {
         initComponents();
         setTitle("Cadastro de Usuários");
         setLocationRelativeTo(null);
-        desabilitar();
     }
-    public void habilitarDesabilitar(boolean valor){
+
+    public void habilitar(boolean valor) {
         jTxtNome.setEnabled(valor);
         jTxtCodigo.setEnabled(valor);
         jTxtApelido.setEnabled(valor);
@@ -37,45 +37,7 @@ public class JDlgMpvUsuarios extends javax.swing.JDialog {
         jBtnExcluir.setEnabled(!valor);
         jBtnAlterar.setEnabled(!valor);
         jBtnIncluir.setEnabled(!valor);
-    };
-    public void habilitar() {
-
-        jTxtNome.setEnabled(true);
-        jTxtCodigo.setEnabled(true);
-        jTxtApelido.setEnabled(true);
-        jFmtCpf.setEnabled(true);
-        jFmtDataNascimento.setEnabled(true);
-        jCboNivel.setEnabled(true);
-        jChbAtivo.setEnabled(true);
-        jPwfSenha.setEnabled(true);
-        jBtnConfirmar.setEnabled(true);
-        jBtnCancelar.setEnabled(true);
-        jBtnPesquisar.setEnabled(false);
-        jBtnExcluir.setEnabled(false);
-        jBtnAlterar.setEnabled(false);
-        jBtnIncluir.setEnabled(false);
-
     }
-
-    public void desabilitar() {
-
-        jTxtNome.setEnabled(false);
-        jTxtCodigo.setEnabled(false);
-        jTxtApelido.setEnabled(false);
-        jFmtCpf.setEnabled(false);
-        jFmtDataNascimento.setEnabled(false);
-        jCboNivel.setEnabled(false);
-        jChbAtivo.setEnabled(false);
-        jPwfSenha.setEnabled(false);
-        jBtnConfirmar.setEnabled(false);
-        jBtnCancelar.setEnabled(false);
-        jBtnPesquisar.setEnabled(true);
-        jBtnExcluir.setEnabled(true);
-        jBtnAlterar.setEnabled(true);
-        jBtnIncluir.setEnabled(true);
-
-    }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -276,30 +238,30 @@ public class JDlgMpvUsuarios extends javax.swing.JDialog {
 
     private void jBtnIncluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnIncluirActionPerformed
         // TODO add your handling code here:
-        habilitarDesabilitar(true);
+        habilitar(true);
 
 
     }//GEN-LAST:event_jBtnIncluirActionPerformed
 
     private void jBtnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnCancelarActionPerformed
         // TODO add your handling code here:
-        habilitarDesabilitar(false);.
+        habilitar(false);
 
     }//GEN-LAST:event_jBtnCancelarActionPerformed
 
     private void jBtnAlterarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnAlterarActionPerformed
         // TODO add your handling code here:
-        habilitar();
+        habilitar(rootPaneCheckingEnabled);
     }//GEN-LAST:event_jBtnAlterarActionPerformed
 
     private void jBtnConfirmarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnConfirmarActionPerformed
         // TODO add your handling code here:
-        desabilitar();
+        habilitar(!rootPaneCheckingEnabled);
     }//GEN-LAST:event_jBtnConfirmarActionPerformed
 
     private void jBtnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnExcluirActionPerformed
         // TODO add your handling code here:
-        JOptionPane.showConfirmDialog(null, "Confirma Exclusão","Selecione uma opção", JOptionPane.YES_NO_OPTION);
+        JOptionPane.showConfirmDialog(null, "Confirma Exclusão", "Selecione uma opção", JOptionPane.YES_NO_OPTION);
     }//GEN-LAST:event_jBtnExcluirActionPerformed
 
     private void jBtnPesquisarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnPesquisarActionPerformed
